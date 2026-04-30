@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thames Global Advisors Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C4A35A; --glt:#D9BC7A; --gdim:rgba(196,163,90,.13); --gbd:rgba(196,163,90,.28);
+  --bg:#080807; --bg2:#0E0D0C; --bg3:#151412;
+  --w:#F4F1EA; --off:#C5C1B8; --mu:#7A766F; --line:rgba(244,241,234,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:'Raleway',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:20px 64px;background:rgba(8,8,7,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(196,163,90,.1)}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:38px;height:38px;flex-shrink:0}
+.logo-sep{width:1px;height:26px;background:var(--gold);opacity:.4}
+.logo-main{font-size:11px;letter-spacing:.3em;font-weight:400;color:var(--w);display:block}
+.logo-sub{font-size:7.5px;letter-spacing:.38em;color:var(--gold);font-weight:400;display:block;margin-top:3px}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:10px;letter-spacing:.2em;font-weight:400;color:var(--mu);text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{padding:10px 22px;border:1px solid var(--gbd);font-size:9px;letter-spacing:.26em;font-weight:500;color:var(--gold);text-transform:uppercase;transition:all .2s;white-space:nowrap}
+.nav-btn:hover{background:var(--gold);color:#080807}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:1px;background:var(--gold);display:block}
+.mob-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(8,8,7,.98);flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--off);letter-spacing:.06em;transition:color .2s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-close{position:absolute;top:24px;right:24px;font-size:28px;color:var(--gold);cursor:pointer;background:none;border:none}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-grad{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 20% 50%,rgba(8,8,7,.92) 0%,rgba(8,8,7,.6) 100%)}
+.hero-body{position:relative;z-index:2;padding:0 64px;max-width:680px}
+.hero-eye{display:flex;align-items:center;gap:14px;font-size:9.5px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase;font-weight:400;margin-bottom:32px;opacity:0;animation:up .8s .2s forwards}
+.hero-eye::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.5vw,80px);font-weight:300;line-height:1.07;letter-spacing:-.01em;opacity:0;animation:up .8s .35s forwards}
+.hero h1 em{font-style:italic;color:var(--glt)}
+.hero-desc{font-size:16px;line-height:1.86;color:var(--off);font-weight:300;max-width:510px;margin-top:26px;opacity:0;animation:up .8s .5s forwards}
+.hero-cta{display:flex;gap:18px;align-items:center;margin-top:48px;flex-wrap:wrap;opacity:0;animation:up .8s .65s forwards}
+.btn-fill{display:inline-block;padding:15px 40px;background:var(--gold);color:#080807;font-size:10px;letter-spacing:.28em;font-weight:600;text-transform:uppercase;transition:background .2s,transform .2s}
+.btn-fill:hover{background:var(--glt);transform:translateY(-2px)}
+.btn-ghost{font-size:10px;letter-spacing:.26em;font-weight:400;color:var(--mu);text-transform:uppercase;border-bottom:1px solid rgba(122,118,111,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ── SECTIONS ── */
+.s{padding:96px 64px;scroll-margin-top:72px}
+.lbl{font-size:9px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;font-weight:400;display:flex;align-items:center;gap:12px;margin-bottom:48px}
+.lbl::after{content:'';width:40px;height:1px;background:var(--gbd)}
+h2.H{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.6vw,54px);font-weight:300;line-height:1.14}
+h2.H em{font-style:italic;color:var(--glt)}
+.lead{font-size:16px;line-height:1.88;color:var(--off);font-weight:300;margin-top:18px}
+
+/* ── WHY ── */
+.why{background:var(--bg2);position:relative;overflow:hidden}
+.why-geo{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:520px;height:520px;pointer-events:none}
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:48px}
+.wc{background:var(--bg2);padding:36px 30px;transition:background .3s;position:relative;overflow:hidden}
+.wc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.wc:hover{background:var(--bg3)}
+.wc:hover::before{transform:scaleX(1)}
+.wc-num{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:.14em;color:var(--gold);margin-bottom:16px}
+.wc h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;margin-bottom:12px;line-height:1.3}
+.wc p{font-size:14px;line-height:1.82;color:var(--mu)}
+/* right visual: animated concentric rings */
+.why-viz{display:flex;align-items:center;justify-content:center;margin-top:64px;position:relative;height:380px}
+.rings{position:relative;width:300px;height:300px}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--gold);top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring:nth-child(1){width:80px;height:80px;border-color:var(--gold);opacity:.9;animation:spin 12s linear infinite}
+.ring:nth-child(2){width:150px;height:150px;opacity:.5;animation:spin 20s linear infinite reverse}
+.ring:nth-child(3){width:220px;height:220px;opacity:.25;animation:spin 30s linear infinite}
+.ring:nth-child(4){width:300px;height:300px;opacity:.1;animation:spin 45s linear infinite reverse}
+.ring-dot{position:absolute;width:6px;height:6px;background:var(--gold);border-radius:50%;top:-3px;left:50%;transform:translateX(-50%)}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px}
+.ring-center svg{width:100%;height:100%}
+.why-label-float{
+  position:absolute;font-size:9px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;
+  background:var(--bg2);padding:6px 14px;border:1px solid var(--gbd);white-space:nowrap;
+}
+.fl1{top:20px;right:0;animation:floatY 4s ease-in-out infinite}
+.fl2{bottom:60px;left:0;animation:floatY 4s ease-in-out 1.3s infinite}
+.fl3{top:50%;right:-20px;transform:translateY(-50%);animation:floatY 4s ease-in-out 2.6s infinite}
+
+/* ── SERVICES ── */
+.services{background:var(--bg);position:relative;overflow:hidden}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:56px;position:relative;z-index:1}
+.sv{background:var(--bg);overflow:hidden;position:relative;transition:background .3s;padding:40px 28px 44px}
+.sv::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sv:hover{background:var(--bg2)}
+.sv:hover::after{transform:scaleX(1)}
+.sv-icon{width:56px;height:56px;margin-bottom:28px;position:relative}
+/* animated icons */
+.sv h3{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;margin-bottom:18px;line-height:1.3}
+.sv ul{list-style:none}
+.sv ul li{font-size:13.5px;color:var(--mu);padding:7px 0;border-bottom:1px solid var(--line);line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.sv ul li::before{content:'—';color:var(--gold);font-size:10px;flex-shrink:0;margin-top:2px}
+.sv ul li:last-child{border-bottom:none}
+
+/* service icon svgs */
+.icon-globe{animation:rotateSlow 20s linear infinite}
+.icon-building .b1,.icon-building .b2{transform-origin:bottom center}
+.icon-building .b1{animation:buildUp 2s ease-out forwards}
+.icon-building .b2{animation:buildUp 2s .3s ease-out forwards}
+.icon-net .node{animation:nodePulse 2.5s ease-in-out infinite}
+.icon-net .node:nth-child(2){animation-delay:.4s}
+.icon-net .node:nth-child(3){animation-delay:.8s}
+.icon-wave path{animation:waveDraw 2s ease-out forwards}
+
+/* ── MARKETS ── */
+.markets{background:var(--bg2);position:relative;overflow:hidden}
+.map-container{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:50%;height:90%;pointer-events:none;opacity:.07}
+.mkt-wrap{position:relative;z-index:1}
+.mkt-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:64px;align-items:start}
+.stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+.stat{border-left:2px solid var(--gold);padding-left:18px}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);font-weight:300;line-height:1}
+.stat-l{font-size:11px;letter-spacing:.12em;color:var(--mu);margin-top:5px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.tag{padding:7px 16px;border:1px solid var(--gbd);font-size:9.5px;letter-spacing:.16em;color:var(--mu);text-transform:uppercase;transition:all .22s;cursor:default}
+.tag:hover{border-color:var(--gold);color:var(--gold);background:var(--gdim)}
+.mpt{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.mpt:first-child{border-top:1px solid var(--line)}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:9px}
+.mpt p{font-size:15px;line-height:1.84;color:var(--off)}
+
+/* ── SUCCESS ── */
+.success{background:var(--bg);position:relative;overflow:hidden}
+.suc-intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-bottom:64px;position:relative;z-index:1}
+/* right: animated hexagon graphic */
+.hex-wrap{display:flex;align-items:center;justify-content:center;height:300px;position:relative}
+.hex-ring{animation:spin 25s linear infinite}
+.hex-inner{animation:spin 15s linear infinite reverse}
+.hex-label{position:absolute;text-align:center}
+.hex-num{font-family:'Cormorant Garamond',serif;font-size:52px;color:var(--gold);font-weight:300;line-height:1}
+.hex-txt{font-size:9px;letter-spacing:.22em;color:var(--mu);text-transform:uppercase;margin-top:4px}
+.suc-list{border-top:1px solid var(--line);position:relative;z-index:1}
+.si{display:grid;grid-template-columns:64px 1fr auto;gap:28px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line);cursor:default;transition:padding-left .28s}
+.si:hover{padding-left:10px}
+.si-letter{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);opacity:.22;font-weight:300;line-height:1;transition:opacity .28s}
+.si:hover .si-letter{opacity:.55}
+.si-text h4{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;margin-bottom:6px;line-height:1.35;color:var(--w)}
+.si-text span{font-size:11px;color:var(--gold);letter-spacing:.13em}
+.si-arr{color:var(--gold);opacity:0;transition:opacity .28s;font-size:16px}
+.si:hover .si-arr{opacity:1}
+
+/* ── TEAM ── */
+.team{background:var(--bg2)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:64px}
+.tc{background:var(--bg2);overflow:hidden;transition:background .3s}
+.tc:hover{background:var(--bg3)}
+/* graphic avatar */
+.tc-avatar{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tc-avatar-bg{position:absolute;inset:0}
+.tc-monogram{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--gold);opacity:.15;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);letter-spacing:-.02em;transition:opacity .4s}
+.tc:hover .tc-monogram{opacity:.25}
+.tc-avatar svg{position:relative;z-index:1}
+.tc-body{padding:32px 32px 40px}
+.tc-init{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.tc h3{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:400;color:var(--w);margin-bottom:4px}
+.tc-role{font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+.tc-div{width:24px;height:1px;background:var(--gold);opacity:.4;margin-bottom:20px}
+.tc-bio{font-size:14px;line-height:1.84;color:var(--mu)}
+.tc-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.chip{font-size:8.5px;letter-spacing:.14em;padding:4px 9px;border:1px solid var(--gbd);color:var(--gold);text-transform:uppercase}
+
+/* ── CONTACT ── */
+.contact{background:var(--bg);position:relative;overflow:hidden}
+/* animated gradient orb */
+.contact-orb{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(196,163,90,.05) 0%,transparent 70%);animation:orbPulse 5s ease-in-out infinite;pointer-events:none}
+.contact-wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.ci-desc{font-size:15px;line-height:1.88;color:var(--off);margin:20px 0 40px}
+.ci-row{margin-bottom:24px}
+.ci-row label{font-size:8.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:5px}
+.ci-row span{font-size:15px;color:var(--w)}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{margin-bottom:12px}
+#inquiry-form{scroll-margin-top:80px}
+.fg label{font-size:8.5px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:8px}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg2);border:1px solid rgba(196,163,90,.15);color:var(--w);padding:14px 16px;font-family:'Raleway',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--mu)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C4A35A' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.fg select option{background:#141412}
+.fg textarea{min-height:100px;resize:vertical}
+.form-submit{width:100%;margin-top:16px;padding:17px;background:var(--gold);border:none;color:#080807;font-family:'Raleway',sans-serif;font-size:10px;letter-spacing:.32em;font-weight:600;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.form-submit:hover{background:var(--glt)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:40px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.ft-name{font-size:11px;letter-spacing:.26em;font-weight:400;color:var(--w)}
+.ft-url{font-size:11px;letter-spacing:.16em;color:var(--gold);margin-top:3px}
+.ft-copy{font-size:11px;color:rgba(122,118,111,.45);letter-spacing:.09em}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s}
+.rv.in{opacity:1;transform:none}
+
+/* ── KEYFRAMES ── */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinSVG{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nodePulse{0%,100%{r:4;opacity:.8}50%{r:6;opacity:1}}
+@keyframes orbPulse{0%,100%{opacity:1;transform:translateY(-50%) scale(1)}50%{opacity:.6;transform:translateY(-50%) scale(1.08)}}
+@keyframes dashDraw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:18px 20px}
+  .nav-links,.nav-btn{display:none}
+  .hamburger{display:flex}
+  .hero{min-height:100svh;align-items:flex-end}
+  .hero-body{padding:0 20px 52px;max-width:100%}
+  .hero h1{font-size:clamp(38px,10vw,54px);line-height:1.1}
+  .hero-desc{font-size:15px;margin-top:18px}
+  .hero-cta{margin-top:28px}
+  .s{padding:60px 20px;scroll-margin-top:64px}
+  .lbl{margin-bottom:32px}
+  h2.H{font-size:clamp(28px,8vw,40px)}
+  .lead{font-size:15px}
+  .why-wrap{grid-template-columns:1fr;gap:40px}
+  .why-viz{display:none}
+  .why-geo{display:none}
+  .why-cards{grid-template-columns:1fr;margin-top:32px}
+  .wc{padding:28px 22px}
+  .svc-grid{grid-template-columns:1fr}
+  .sv{padding:32px 22px 36px}
+  .sv-icon{width:48px;height:48px;margin-bottom:20px}
+  .mkt-grid{grid-template-columns:1fr;gap:40px}
+  .stats{gap:22px}
+  .stat-n{font-size:36px}
+  .mpt p{font-size:14px}
+  .suc-intro{grid-template-columns:1fr;gap:24px}
+  .hex-wrap{display:none}
+  .si{grid-template-columns:44px 1fr;gap:14px;padding:24px 0}
+  .si-letter{font-size:34px}
+  .si-text h4{font-size:15px;line-height:1.38}
+  .si-text span{font-size:10px}
+  .si-arr{display:none}
+  .team-grid{grid-template-columns:1fr}
+  .tc-avatar{height:180px}
+  .tc-body{padding:26px 22px 34px}
+  .contact-wrap{grid-template-columns:1fr;gap:36px}
+  .form-2{grid-template-columns:1fr}
+  .fg input,.fg select,.fg textarea{font-size:15px}
+  footer{padding:28px 20px;flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media(min-width:769px) and (max-width:1100px){
+  nav{padding:20px 40px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .s{padding:80px 40px}
+  .hero-body{padding:0 40px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  footer{padding:36px 40px}
+}
+
+/* ── DESKTOP TEXT CLARITY ── */
+@media(min-width:769px){
+  :root{
+    --off:#D5D1C8;
+    --mu:#9A968F;
+  }
+  .wc p{font-size:14px;font-weight:400}
+  .sv ul li{font-weight:400}
+  .lead{font-weight:400}
+  .mpt p{font-weight:400}
+  .tc-bio{font-weight:400;color:#9A968F}
+  .si-text h4{font-weight:400;color:#F4F1EA}
+  .why-card p, .wc p{color:#9A968F}
+  .stat-l{color:#9A968F;font-weight:400}
+  .ci-desc{color:#D5D1C8;font-weight:400}
+  .hero-desc{color:#D5D1C8;font-weight:400}
+  .nav-links a{font-weight:400;letter-spacing:.2em}
+  body{-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <svg viewBox="-1 -1 50 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="0.64" x2="45.96" y2="0.64" stroke="#C4A35A" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="17.98" y1="0" x2="17.98" y2="34.65" stroke="#C4A35A" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M 46.1 28.22 A 20.36 20.36 0 1 1 46.25 0.64" stroke="#C4A35A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <line x1="34.32" y1="14.34" x2="46.25" y2="14.34" stroke="#C4A35A" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-sep"></div>
+    <div>
+      <span class="logo-main">THAMES GLOBAL</span>
+      <span class="logo-sub">ADVISORS LTD</span>
+    </div>
+  </div>
+  <div class="nav-r">
+    <div class="nav-links">
+      <a href="javascript:void(0)" onclick="goTo('why');return false;">Why Us</a>
+      <a href="javascript:void(0)" onclick="goTo('services');return false;">Services</a>
+      <a href="javascript:void(0)" onclick="goTo('markets');return false;">Markets</a>
+      <a href="javascript:void(0)" onclick="goTo('success');return false;">Track Record</a>
+      <a href="javascript:void(0)" onclick="goTo('team');return false;">Team</a>
+    </div>
+    <a href="javascript:void(0)" onclick="goTo('contact');return false;" class="nav-btn">Contact</a>
+    <button class="hamburger" onclick="document.querySelector('.mob-menu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mob-menu">
+  <button class="mob-close" onclick="document.querySelector('.mob-menu').classList.remove('open')">✕</button>
+  <a href="javascript:void(0)" onclick="goTo('why');document.querySelector('.mob-menu').classList.remove('open');return false;">Why Us</a>
+  <a href="javascript:void(0)" onclick="goTo('services');document.querySelector('.mob-menu').classList.remove('open');return false;">Services</a>
+  <a href="javascript:void(0)" onclick="goTo('markets');document.querySelector('.mob-menu').classList.remove('open');return false;">Markets</a>
+  <a href="javascript:void(0)" onclick="goTo('success');document.querySelector('.mob-menu').classList.remove('open');return false;">Track Record</a>
+  <a href="javascript:void(0)" onclick="goTo('team');document.querySelector('.mob-menu').classList.remove('open');return false;">Team</a>
+  <a href="javascript:void(0)" onclick="goTo('contact');document.querySelector('.mob-menu').classList.remove('open');return false;">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grad"></div>
+  <div class="hero-body">
+    <div class="hero-eye">London · Latin America · Global Markets</div>
+    <h1>Your Guaranteed<br>Path to <em>Global</em><br>Expansion</h1>
+    <p class="hero-desc">Innovative companies deserve global reach. Thames Global bridges the gap — delivering proven market entry strategies, in-country partnerships, and real outcomes across Latin America and beyond.</p>
+    <div class="hero-cta">
+      <a href="javascript:void(0)" onclick="goTo('inquiry-form');return false;" class="btn-fill">Begin Consultation</a>
+      <a href="javascript:void(0)" onclick="goTo('why');return false;" class="btn-ghost">Our Approach</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- WHY US -->
+<section class="why s" id="why">
+  <!-- animated SVG background -->
+  <svg class="why-geo" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="260" cy="260" r="200" stroke="rgba(196,163,90,0.05)" stroke-width="1"/>
+    <circle cx="260" cy="260" r="150" stroke="rgba(196,163,90,0.04)" stroke-width="1"/>
+    <circle cx="260" cy="260" r="100" stroke="rgba(196,163,90,0.05)" stroke-width="1"/>
+    <circle cx="260" cy="260" r="50"  stroke="rgba(196,163,90,0.08)" stroke-width="1"/>
+  </svg>
+
+  <div class="why-wrap">
+    <div>
+      <div class="lbl">Why Thames Global</div>
+      <h2 class="H rv">Proven Expertise.<br><em>Definite Outcomes.</em></h2>
+      <p class="lead rv">We don't just advise — we stand with you. With years of consulting experience and deep in-country networks, our track record speaks for itself.</p>
+      <div class="why-cards rv">
+        <div class="wc"><div class="wc-num">01</div><h3>Proven Track Record</h3><p>Measurable results across government and private sectors throughout Latin America, from Paraguay to Brazil.</p></div>
+        <div class="wc"><div class="wc-num">02</div><h3>In-Country Partners</h3><p>Resident partners in Latin America for rapid feedback, smooth communication, and genuine local intelligence.</p></div>
+        <div class="wc"><div class="wc-num">03</div><h3>Joint Strategy</h3><p>We co-develop strategies and connect you with local partners who execute them — actively, not passively.</p></div>
+        <div class="wc"><div class="wc-num">04</div><h3>Government-Aligned</h3><p>Milestones aligned with government trends and export voucher programs for definite, successful outcomes.</p></div>
+      </div>
+    </div>
+    <div class="why-viz rv">
+      <div class="rings">
+        <div class="ring"><div class="ring-dot"></div></div>
+        <div class="ring"><div class="ring-dot"></div></div>
+        <div class="ring"><div class="ring-dot"></div></div>
+        <div class="ring"><div class="ring-dot"></div></div>
+        <div class="ring-center">
+          <svg viewBox="-1 -1 50 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="0.64" x2="45.96" y2="0.64" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="17.98" y1="0" x2="17.98" y2="34.65" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M 46.1 28.22 A 20.36 20.36 0 1 1 46.25 0.64" stroke="#C4A35A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <line x1="34.32" y1="14.34" x2="46.25" y2="14.34" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="why-label-float fl1">Market Entry</div>
+      <div class="why-label-float fl2">23 Countries</div>
+      <div class="why-label-float fl3">London HQ</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services s" id="services">
+  <div class="lbl">What We Do</div>
+  <h2 class="H rv">End-to-End <em>Market Entry</em> Services</h2>
+  <div class="svc-grid">
+
+    <!-- 1: Market Research -->
+    <div class="sv rv">
+      <div class="sv-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="20" stroke="#C4A35A" stroke-width="1" opacity=".3"/>
+          <circle cx="28" cy="28" r="12" stroke="#C4A35A" stroke-width="1" opacity=".5" class="icon-globe"/>
+          <circle cx="28" cy="28" r="5"  fill="#C4A35A" opacity=".8"/>
+          <line x1="8"  y1="28" x2="48" y2="28" stroke="#C4A35A" stroke-width=".8" opacity=".4"/>
+          <line x1="28" y1="8"  x2="28" y2="48" stroke="#C4A35A" stroke-width=".8" opacity=".4"/>
+          <ellipse cx="28" cy="28" rx="8" ry="20" stroke="#C4A35A" stroke-width=".8" opacity=".3"/>
+        </svg>
+      </div>
+      <h3>Market Research &amp; Strategy</h3>
+      <ul><li>Local market analysis</li><li>Competitor identification</li><li>Entry strategy development</li></ul>
+    </div>
+
+    <!-- 2: Corporate -->
+    <div class="sv rv">
+      <div class="sv-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <rect x="14" y="20" width="28" height="28" stroke="#C4A35A" stroke-width="1" opacity=".4"/>
+          <rect x="20" y="14" width="16" height="12" stroke="#C4A35A" stroke-width="1" opacity=".6"/>
+          <line x1="24" y1="32" x2="24" y2="48" stroke="#C4A35A" stroke-width="1" opacity=".5"/>
+          <line x1="32" y1="32" x2="32" y2="48" stroke="#C4A35A" stroke-width="1" opacity=".5"/>
+          <line x1="20" y1="32" x2="36" y2="32" stroke="#C4A35A" stroke-width=".8" opacity=".4"/>
+          <circle cx="28" cy="10" r="3" fill="#C4A35A" opacity=".7"/>
+          <line x1="28" y1="13" x2="28" y2="14" stroke="#C4A35A" stroke-width="1" opacity=".5"/>
+        </svg>
+      </div>
+      <h3>Corporate Establishment Consulting</h3>
+      <ul><li>Corporate setup consulting</li><li>Local recruitment</li><li>Tax &amp; accounting advisory</li></ul>
+    </div>
+
+    <!-- 3: Networking -->
+    <div class="sv rv">
+      <div class="sv-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" class="icon-net">
+          <circle cx="28" cy="28" r="5" fill="#C4A35A" opacity=".9" class="node"/>
+          <circle cx="12" cy="16" r="4" stroke="#C4A35A" stroke-width="1" opacity=".6" class="node"/>
+          <circle cx="44" cy="16" r="4" stroke="#C4A35A" stroke-width="1" opacity=".6" class="node"/>
+          <circle cx="12" cy="42" r="4" stroke="#C4A35A" stroke-width="1" opacity=".5" class="node"/>
+          <circle cx="44" cy="42" r="4" stroke="#C4A35A" stroke-width="1" opacity=".5" class="node"/>
+          <line x1="16" y1="18" x2="24" y2="25" stroke="#C4A35A" stroke-width=".8" opacity=".4"/>
+          <line x1="40" y1="18" x2="32" y2="25" stroke="#C4A35A" stroke-width=".8" opacity=".4"/>
+          <line x1="16" y1="40" x2="24" y2="32" stroke="#C4A35A" stroke-width=".8" opacity=".35"/>
+          <line x1="40" y1="40" x2="32" y2="32" stroke="#C4A35A" stroke-width=".8" opacity=".35"/>
+          <line x1="16" y1="16" x2="40" y2="16" stroke="#C4A35A" stroke-width=".6" opacity=".2" stroke-dasharray="3 3"/>
+          <line x1="12" y1="20" x2="12" y2="38" stroke="#C4A35A" stroke-width=".6" opacity=".2" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <h3>Networking &amp; Partnerships</h3>
+      <ul><li>Local distribution channels</li><li>Investment attraction (VC)</li><li>Government cooperation</li></ul>
+    </div>
+
+    <!-- 4: Marketing -->
+    <div class="sv rv">
+      <div class="sv-icon">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <polyline points="8,42 18,28 26,34 36,18 48,22" stroke="#C4A35A" stroke-width="1.2" fill="none" opacity=".7" stroke-dasharray="100" stroke-dashoffset="100">
+            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.5s" fill="freeze"/>
+          </polyline>
+          <circle cx="48" cy="22" r="3" fill="#C4A35A" opacity=".9">
+            <animate attributeName="opacity" from="0" to=".9" dur=".3s" begin="1.4s" fill="freeze"/>
+          </circle>
+          <circle cx="18" cy="28" r="2" fill="#C4A35A" opacity=".6"/>
+          <circle cx="36" cy="18" r="2" fill="#C4A35A" opacity=".6"/>
+          <line x1="8" y1="44" x2="48" y2="44" stroke="#C4A35A" stroke-width=".6" opacity=".2"/>
+          <line x1="8" y1="44" x2="8"  y2="18" stroke="#C4A35A" stroke-width=".6" opacity=".2"/>
+        </svg>
+      </div>
+      <h3>Marketing &amp; Localization</h3>
+      <ul><li>Brand localization</li><li>Social media marketing</li><li>Exhibition agency services</li></ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section class="markets s" id="markets">
+  <!-- SVG world map silhouette outline (simplified) -->
+  <svg class="map-container" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- Simplified Latin America outline -->
+    <path d="M260 80 L300 70 L340 75 L360 90 L350 110 L360 130 L340 150 L320 170 L310 200 L300 230 L290 260 L280 300 L270 340 L260 380 L250 420 L240 440 L230 430 L220 400 L210 360 L215 320 L220 280 L230 240 L240 200 L250 160 L255 120 Z" stroke="#C4A35A" stroke-width="1.5" fill="rgba(196,163,90,0.04)"/>
+    <!-- dots for key cities -->
+    <circle cx="290" cy="300" r="4" fill="#C4A35A"/>
+    <circle cx="300" cy="180" r="3" fill="#C4A35A" opacity=".7"/>
+    <circle cx="310" cy="120" r="3" fill="#C4A35A" opacity=".6"/>
+    <circle cx="270" cy="380" r="3" fill="#C4A35A" opacity=".5"/>
+    <!-- pulse rings -->
+    <circle cx="290" cy="300" r="8" stroke="#C4A35A" stroke-width=".8" opacity=".4">
+      <animate attributeName="r" from="4" to="20" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" from=".6" to="0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="180" r="6" stroke="#C4A35A" stroke-width=".8" opacity=".3">
+      <animate attributeName="r" from="3" to="16" dur="2.5s" repeatCount="indefinite" begin=".5s"/>
+      <animate attributeName="opacity" from=".5" to="0" dur="2.5s" repeatCount="indefinite" begin=".5s"/>
+    </circle>
+  </svg>
+
+  <div class="mkt-wrap">
+    <div class="lbl">Target Markets</div>
+    <div class="mkt-grid">
+      <div>
+        <h2 class="H rv">Latin America:<br><em>The Next</em> Frontier</h2>
+        <p class="lead rv">High demand for digital transformation, a young mobile-first population, and explosive growth in smart infrastructure — Latin America is ready.</p>
+        <div class="stats rv">
+          <div class="stat"><div class="stat-n" data-target="23">0</div><div class="stat-l">Parlatino Member<br>Countries</div></div>
+          <div class="stat"><div class="stat-n" data-target="200" data-suffix="+">0</div><div class="stat-l">Startups Supported<br>Over 12 Years</div></div>
+          <div class="stat"><div class="stat-n" data-target="1" data-prefix="€" data-suffix="B+">€0</div><div class="stat-l">AUM in Partner<br>VC Networks</div></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="tags">
+          <span class="tag">Smart Cities</span><span class="tag">Fintech</span>
+          <span class="tag">Digital Healthcare</span><span class="tag">EdTech</span>
+          <span class="tag">Transportation</span><span class="tag">Smart Infrastructure</span>
+          <span class="tag">Life Sciences</span><span class="tag">K-Tech</span>
+        </div>
+        <div class="mpt"><div class="dot"></div><p>The K-content wave has created remarkably high trust toward Korean technology companies across Latin America.</p></div>
+        <div class="mpt"><div class="dot"></div><p>The Korean government backs Latin American expansion through export voucher programs, providing real financial support.</p></div>
+        <div class="mpt"><div class="dot"></div><p>Rapid urbanization is driving explosive demand for smart cities, fintech, healthcare, and digital infrastructure.</p></div>
+        <div class="mpt"><div class="dot"></div><p>A young, mobile-first population quickly adopts the latest digital technologies — ideal conditions for market entry.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS -->
+<section class="success s" id="success">
+  <div class="lbl">Success Stories</div>
+  <div class="suc-intro">
+    <div>
+      <h2 class="H rv">A Record of<br><em>Tangible Results</em></h2>
+      <p class="lead rv">From government contracts in Brazil to multi-country supply agreements across Central America — documented, measurable, repeatable.</p>
+    </div>
+    <!-- animated graphic: 5 countries hexagon -->
+    <div class="hex-wrap rv">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+        <!-- outer hexagon -->
+        <polygon points="130,10 230,65 230,175 130,230 30,175 30,65" stroke="rgba(196,163,90,0.15)" stroke-width="1" class="hex-ring" style="transform-origin:130px 130px"/>
+        <!-- middle hexagon rotating -->
+        <polygon points="130,40 205,82 205,168 130,210 55,168 55,82" stroke="rgba(196,163,90,0.1)" stroke-width="1" class="hex-inner" style="transform-origin:130px 130px"/>
+        <!-- inner hex -->
+        <polygon points="130,70 180,98 180,158 130,186 80,158 80,98" stroke="rgba(196,163,90,0.2)" stroke-width="1"/>
+        <!-- center -->
+        <polygon points="130,100 155,115 155,145 130,160 105,145 105,115" fill="rgba(196,163,90,0.08)" stroke="#C4A35A" stroke-width="1"/>
+        <!-- dots at vertices with pulse -->
+        <circle cx="130" cy="10" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="230" cy="65" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin=".3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="230" cy="175" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin=".6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="130" cy="230" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin=".9s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="30" cy="175" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="30" cy="65" r="3" fill="#C4A35A">
+          <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      <div class="hex-label">
+        <div class="hex-num">5</div>
+        <div class="hex-txt">Countries</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="suc-list">
+    <div class="si rv"><div class="si-letter">A</div><div class="si-text"><h4>Secondary Science AI Solutions — Paraná State Government, Brazil</h4><span>Brazil · Education Technology · Government Contract</span></div><div class="si-arr">→</div></div>
+    <div class="si rv"><div class="si-letter">B</div><div class="si-text"><h4>Korean English Learning Solutions — Paraguay</h4><span>Paraguay · EdTech · Market Launch</span></div><div class="si-arr">→</div></div>
+    <div class="si rv"><div class="si-letter">C</div><div class="si-text"><h4>Visually Impaired Solutions — Ministries of Education, Paraguay, Brazil &amp; Latin America</h4><span>Latin America · Accessibility · Multi-Country Supply Contracts</span></div><div class="si-arr">→</div></div>
+    <div class="si rv"><div class="si-letter">D</div><div class="si-text"><h4>Breast Cancer Diagnostic Devices — Paraguay, El Salvador, Guatemala &amp; Honduras</h4><span>Central America · Life Sciences · Distribution Contracts</span></div><div class="si-arr">→</div></div>
+    <div class="si rv"><div class="si-letter">E</div><div class="si-text"><h4>Latin American Parliament — Global Finance Access via London Stock Exchange</h4><span>Parlatino · Finance &amp; Capital Markets · Strategic Advisory</span></div><div class="si-arr">→</div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team s" id="team">
+  <div class="lbl">Our Team</div>
+  <h2 class="H rv">The People Behind<br><em>Every Success</em></h2>
+  <div class="team-grid">
+
+    <!-- Yosep Lee -->
+    <div class="tc rv">
+      <div class="tc-avatar">
+        <div class="tc-avatar-bg">
+          <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="50%"><stop offset="0%" stop-color="#C4A35A" stop-opacity=".12"/><stop offset="100%" stop-color="#080807" stop-opacity="1"/></radialGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g1)"/>
+            <circle cx="200" cy="110" r="80" stroke="rgba(196,163,90,0.08)" stroke-width="1"/>
+            <circle cx="200" cy="110" r="55" stroke="rgba(196,163,90,0.06)" stroke-width="1"/>
+            <line x1="60"  y1="110" x2="340" y2="110" stroke="rgba(196,163,90,0.05)" stroke-width=".8"/>
+            <line x1="200" y1="20"  x2="200" y2="200" stroke="rgba(196,163,90,0.05)" stroke-width=".8"/>
+            <!-- Korea-LatAm connection arc -->
+            <path d="M80 60 Q200 -20 320 90" stroke="rgba(196,163,90,0.15)" stroke-width=".8" fill="none" stroke-dasharray="4 4"/>
+            <circle cx="80"  cy="60"  r="3" fill="#C4A35A" opacity=".4"/>
+            <circle cx="320" cy="90"  r="3" fill="#C4A35A" opacity=".4"/>
+            <circle cx="200" cy="110" r="5" fill="#C4A35A" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="tc-monogram">YL</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-init">Y · L</div>
+        <h3>Yosep Lee</h3>
+        <div class="tc-role">Founder · Latin America Advisor</div>
+        <div class="tc-div"></div>
+        <p class="tc-bio">Raised in Paraguay, educated at Seoul National University (Computer Engineering). Two decades bridging Korea and Latin America. Advisor to the governments of Paraguay and Brazil's Paraná State, and Korean/Asian advisor to Parlatino — 23-nation Latin American parliament.</p>
+        <div class="tc-chips"><span class="chip">Seoul Nat'l Univ.</span><span class="chip">Parlatino</span><span class="chip">Paraná Gov.</span></div>
+      </div>
+    </div>
+
+    <!-- Mazier Zarri -->
+    <div class="tc rv">
+      <div class="tc-avatar">
+        <div class="tc-avatar-bg">
+          <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g2" cx="50%" cy="50%"><stop offset="0%" stop-color="#C4A35A" stop-opacity=".1"/><stop offset="100%" stop-color="#080807" stop-opacity="1"/></radialGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g2)"/>
+            <!-- Finance / VC network graph -->
+            <circle cx="200" cy="110" r="6" fill="#C4A35A" opacity=".8"/>
+            <circle cx="130" cy="70"  r="4" stroke="#C4A35A" stroke-width="1" opacity=".5"/>
+            <circle cx="270" cy="70"  r="4" stroke="#C4A35A" stroke-width="1" opacity=".5"/>
+            <circle cx="100" cy="140" r="3" stroke="#C4A35A" stroke-width="1" opacity=".4"/>
+            <circle cx="300" cy="140" r="3" stroke="#C4A35A" stroke-width="1" opacity=".4"/>
+            <circle cx="200" cy="170" r="3" stroke="#C4A35A" stroke-width="1" opacity=".4"/>
+            <line x1="200" y1="110" x2="130" y2="70"  stroke="#C4A35A" stroke-width=".7" opacity=".3"/>
+            <line x1="200" y1="110" x2="270" y2="70"  stroke="#C4A35A" stroke-width=".7" opacity=".3"/>
+            <line x1="200" y1="110" x2="100" y2="140" stroke="#C4A35A" stroke-width=".7" opacity=".25"/>
+            <line x1="200" y1="110" x2="300" y2="140" stroke="#C4A35A" stroke-width=".7" opacity=".25"/>
+            <line x1="200" y1="110" x2="200" y2="170" stroke="#C4A35A" stroke-width=".7" opacity=".25"/>
+            <!-- Morgan Stanley / Oxford labels -->
+            <rect x="50" y="30" width="90" height="18" rx="2" fill="rgba(196,163,90,0.06)" stroke="rgba(196,163,90,0.2)" stroke-width=".8"/>
+            <text x="95" y="43" fill="#C4A35A" font-size="8" font-family="Raleway,sans-serif" text-anchor="middle" opacity=".6" letter-spacing="1">MORGAN STANLEY</text>
+            <rect x="260" y="30" width="90" height="18" rx="2" fill="rgba(196,163,90,0.06)" stroke="rgba(196,163,90,0.2)" stroke-width=".8"/>
+            <text x="305" y="43" fill="#C4A35A" font-size="8" font-family="Raleway,sans-serif" text-anchor="middle" opacity=".6" letter-spacing="1">OXFORD · STANFORD</text>
+          </svg>
+        </div>
+        <div class="tc-monogram">MZ</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-init">M · Z</div>
+        <h3>Mazier Zarri</h3>
+        <div class="tc-role">Finance · Global Markets</div>
+        <div class="tc-div"></div>
+        <p class="tc-bio">Helps high-innovation companies maximize valuation by being "born global." Finance expertise from Morgan Stanley and Kurma Partners (€1B+ AUM Life Science VC). Annual speaker at JPM Healthcare. Runs Changemaker courses with Oxford and Stanford. Doctoral research at Oxford.</p>
+        <div class="tc-chips"><span class="chip">Morgan Stanley</span><span class="chip">Oxford · Stanford</span><span class="chip">JPM Healthcare</span></div>
+      </div>
+    </div>
+
+    <!-- Daniel Kim -->
+    <div class="tc rv">
+      <div class="tc-avatar">
+        <div class="tc-avatar-bg">
+          <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="50%"><stop offset="0%" stop-color="#C4A35A" stop-opacity=".1"/><stop offset="100%" stop-color="#080807" stop-opacity="1"/></radialGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#g3)"/>
+            <!-- 200+ startups as dots grid -->
+            <g opacity=".25">
+              <circle cx="80"  cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="100" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="120" cy="50"  r="2.5" fill="#C4A35A"/>
+              <circle cx="140" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="160" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="180" cy="50"  r="2.5" fill="#C4A35A"/>
+              <circle cx="200" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="220" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="240" cy="50"  r="2.5" fill="#C4A35A"/>
+              <circle cx="260" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="280" cy="50"  r="2.5" fill="#C4A35A"/>  <circle cx="300" cy="50"  r="2.5" fill="#C4A35A"/>
+              <circle cx="80"  cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="100" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="120" cy="70"  r="2.5" fill="#C4A35A"/>
+              <circle cx="140" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="160" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="180" cy="70"  r="2.5" fill="#C4A35A"/>
+              <circle cx="200" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="220" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="240" cy="70"  r="2.5" fill="#C4A35A"/>
+              <circle cx="260" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="280" cy="70"  r="2.5" fill="#C4A35A"/>  <circle cx="300" cy="70"  r="2.5" fill="#C4A35A"/>
+              <circle cx="80"  cy="90"  r="2.5" fill="#C4A35A"/>  <circle cx="100" cy="90"  r="2.5" fill="#C4A35A"/>  <circle cx="120" cy="90"  r="2.5" fill="#C4A35A"/>
+              <circle cx="140" cy="90"  r="2.5" fill="#C4A35A"/>  <circle cx="160" cy="90"  r="2.5" fill="#C4A35A"/>  <circle cx="180" cy="90"  r="2.5" fill="#C4A35A"/>
+              <circle cx="200" cy="90"  r="2.5" fill="#C4A35A"/>  <circle cx="220" cy="90"  r="2.5" fill="#C4A35A"/>
+            </g>
+            <!-- highlighted dots (funded startups) with glow -->
+            <circle cx="140" cy="50" r="3.5" fill="#C4A35A" opacity=".9"><animate attributeName="opacity" values=".9;.4;.9" dur="1.8s" repeatCount="indefinite"/></circle>
+            <circle cx="200" cy="70" r="3.5" fill="#C4A35A" opacity=".9"><animate attributeName="opacity" values=".9;.4;.9" dur="2.2s" begin=".4s" repeatCount="indefinite"/></circle>
+            <circle cx="260" cy="50" r="3.5" fill="#C4A35A" opacity=".9"><animate attributeName="opacity" values=".9;.4;.9" dur="1.6s" begin=".8s" repeatCount="indefinite"/></circle>
+            <!-- 200+ label -->
+            <text x="200" y="155" fill="#C4A35A" font-size="48" font-family="Cormorant Garamond,serif" text-anchor="middle" opacity=".15" font-weight="300">200+</text>
+          </svg>
+        </div>
+        <div class="tc-monogram">DK</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-init">D · K</div>
+        <h3>Daniel Kim</h3>
+        <div class="tc-role">Startup Ecosystem · Pharma</div>
+        <div class="tc-div"></div>
+        <p class="tc-bio">Licensed pharmacist and co-founder of an accelerator with 200+ startup investments over 12 years. Advisory and judging committee member for Korea's leading innovation institutions. Supported companies expanding into the U.S., Asia, and Latin America.</p>
+        <div class="tc-chips"><span class="chip">200+ Startups</span><span class="chip">Pharmacist</span><span class="chip">KISED Advisory</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact s" id="contact">
+  <div class="contact-orb"></div>
+  <div class="contact-wrap">
+    <div class="rv">
+      <div class="lbl">Get In Touch</div>
+      <h2 class="H">Start Your<br><em>Global Journey</em></h2>
+      <p class="ci-desc">Tell us about your company, your target market, and where you stand today. Our team will respond with a tailored assessment within 48 hours.</p>
+      <div class="ci-row"><label>Website</label><span>thamesglobal.uk</span></div>
+      <div class="ci-row"><label>Incorporated</label><span>United Kingdom</span></div>
+      <div class="ci-row"><label>Focus Region</label><span>Latin America &amp; Global Markets</span></div>
+    </div>
+    <div class="rv">
+      <div class="form-2">
+        <div id="inquiry-form" class="fg"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="fg"><label>Company</label><input type="text" placeholder="Company name"></div>
+      </div>
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-2">
+        <div class="fg"><label>Target Market</label>
+          <select>
+            <option value="">Select country / region</option>
+            <option>Brazil</option><option>Paraguay</option><option>Colombia</option>
+            <option>Chile</option><option>Mexico</option><option>El Salvador</option>
+            <option>Guatemala</option><option>Honduras</option><option>Wider Latin America</option>
+          </select>
+        </div>
+        <div class="fg"><label>Industry</label>
+          <select>
+            <option value="">Select sector</option>
+            <option>Smart Cities / Infrastructure</option><option>Fintech</option>
+            <option>Digital Healthcare</option><option>Education Technology</option>
+            <option>Life Sciences</option><option>Transportation</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Current Stage</label>
+        <select>
+          <option value="">Where are you now?</option>
+          <option>Researching market entry</option>
+          <option>Ready to establish local entity</option>
+          <option>Seeking distribution / partnerships</option>
+          <option>Looking for investment</option>
+          <option>Already in market, need support</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us about your company, technology, and goals…"></textarea></div>
+      <button class="form-submit">Send Inquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-name">THAMES GLOBAL ADVISORS LTD</div>
+    <div class="ft-url">thamesglobal.uk</div>
+  </div>
+  <div class="ft-copy">© 2026 Thames Global Advisors Ltd · Registered in England &amp; Wales</div>
+</footer>
+
+<script>
+// Section navigation
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var nav = document.querySelector('nav');
+  var navH = nav ? nav.offsetHeight : 72;
+  var y = el.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+/* ── HERO PARTICLE CANVAS ── */
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, pts;
+
+function resize() {
+  W = canvas.width  = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+  pts = Array.from({length: window.innerWidth < 768 ? 40 : 80}, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - .5) * .35,
+    vy: (Math.random() - .5) * .35,
+    r: Math.random() * 1.5 + .5,
+  }));
+}
+
+function drawCanvas() {
+  ctx.clearRect(0, 0, W, H);
+  const dist = 140;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    // dot
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(196,163,90,0.55)';
+    ctx.fill();
+    // lines
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j];
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d < dist) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(196,163,90,${.18 * (1 - d / dist)})`;
+        ctx.lineWidth = .6;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawCanvas);
+}
+
+resize();
+window.addEventListener('resize', resize);
+drawCanvas();
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver((es) => {
+  es.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 80);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+/* ── ANIMATED COUNTERS ── */
+function animateCounter(el) {
+  const target = +el.dataset.target;
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1600;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(ease * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const cntObs = new IntersectionObserver((es) => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .5 });
+document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+
+
+</script>
+</body>
+</html>
